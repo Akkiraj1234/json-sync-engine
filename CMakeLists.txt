@@ -20,9 +20,21 @@ option(JSON_SYNC_ENABLE_WARNINGS "Enable strict compiler warnings" ON)
 
 add_library(json_sync STATIC
     src/core/json_sync.c
+    src/json/json_document.c
+
+    # Bundled JSON parser
+    third_party/yyjson/src/yyjson.c
 )
 
 add_library(json_sync::json_sync ALIAS json_sync)
+
+target_include_directories(json_sync
+    PUBLIC
+        $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
+        $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>
+    PRIVATE
+        ${CMAKE_CURRENT_SOURCE_DIR}/third_party/yyjson/src
+)
 
 set_target_properties(json_sync PROPERTIES
     POSITION_INDEPENDENT_CODE ON

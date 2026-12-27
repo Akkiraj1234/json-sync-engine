@@ -1,3 +1,4 @@
+
 [project]
 name = "json-sync-engine"
 version = "0.1.0"
@@ -24,8 +25,6 @@ classifiers = [
 ]
 
 [tool.poetry]
-# Poetry manages the development environment and dependencies. The compiled
-# extension is built and installed by the scikit-build-core PEP 517 backend.
 package-mode = false
 
 [tool.poetry.group.dev.dependencies]
@@ -44,9 +43,11 @@ sdist.include = [
     "src/**",
     "bindings/**",
     "python/**",
+    "third_party/**",
     "tests/**",
     "README.md",
     "LICENSE",
+    ".gitmodules",
 ]
 
 [tool.scikit-build.cmake.define]
