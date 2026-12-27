@@ -21,6 +21,7 @@ option(JSON_SYNC_ENABLE_WARNINGS "Enable strict compiler warnings" ON)
 add_library(json_sync STATIC
     src/core/json_sync.c
     src/json/json_document.c
+    src/state/state_store.c
 
     # Bundled JSON parser
     third_party/yyjson/src/yyjson.c
