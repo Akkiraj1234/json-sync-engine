@@ -1,0 +1,64 @@
+[project]
+name = "json-sync-engine"
+version = "0.1.0"
+description = "A memory-conscious, versioned JSON synchronization engine written in C."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [
+    { name = "Akhand Raj" },
+]
+classifiers = [
+    "Development Status :: 1 - Planning",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: C",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+]
+
+[tool.poetry]
+# Poetry manages the development environment and dependencies. The compiled
+# extension is built and installed by the scikit-build-core PEP 517 backend.
+package-mode = false
+
+[tool.poetry.group.dev.dependencies]
+build = "^1.2"
+pytest = "^8.3"
+pytest-cov = "^6.0"
+
+[tool.scikit-build]
+minimum-version = "build-system.requires"
+cmake.version = ">=3.20"
+ninja.version = ">=1.11"
+wheel.packages = ["python/json_sync"]
+sdist.include = [
+    "CMakeLists.txt",
+    "include/**",
+    "src/**",
+    "bindings/**",
+    "python/**",
+    "tests/**",
+    "README.md",
+    "LICENSE",
+]
+
+[tool.scikit-build.cmake.define]
+JSON_SYNC_BUILD_TESTS = "OFF"
+JSON_SYNC_BUILD_PYTHON = "ON"
+JSON_SYNC_INSTALL_C_LIBRARY = "OFF"
+
+[tool.pytest.ini_options]
+testpaths = ["tests/python"]
+addopts = "-ra"
+
+[build-system]
+requires = ["scikit-build-core>=1.2,<2"]
+build-backend = "scikit_build_core.build"
