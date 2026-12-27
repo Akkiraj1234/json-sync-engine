@@ -81,7 +81,9 @@ if(JSON_SYNC_BUILD_TESTS)
 endif()
 
 if(JSON_SYNC_BUILD_PYTHON)
-    find_package(Python 3.10 REQUIRED COMPONENTS Interpreter Development.Module)
+    find_package(Python 3.10 REQUIRED
+        COMPONENTS Interpreter Development.Module
+    )
 
     Python_add_library(_core MODULE WITH_SOABI
         bindings/python/module.c
@@ -95,20 +97,6 @@ if(JSON_SYNC_BUILD_PYTHON)
     )
 
     target_link_libraries(_core PRIVATE json_sync)
-
-    if(JSON_SYNC_ENABLE_WARNINGS)
-        if(MSVC)
-            target_compile_options(_core PRIVATE /W4)
-        else()
-            target_compile_options(_core PRIVATE
-                -Wall
-                -Wextra
-                -Wpedantic
-                -Wconversion
-                -Wshadow
-            )
-        endif()
-    endif()
 
     install(TARGETS _core
         LIBRARY DESTINATION json_sync
